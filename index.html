@@ -3,74 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <title>Simple Interval Timer</title>
-  <style>
-    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
-    input { margin: 5px; padding: 5px; }
-    button { padding: 10px 20px; margin: 10px; }
-    #status { font-size: 1.2em; margin-top: 20px; }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <h1>Interval Timer</h1>
 
-  <label>Beep Every (N seconds): <input type="number" id="beepInterval" value="10" min="1"></label><br>
-  <label>Rest For (M seconds): <input type="number" id="restTime" value="5" min="0"></label><br>
+  <label>Start in: <input type="number" id="start-wait" value="10" min="0">seconds</label><br>
+  <label>Lap every: <input type="number" id="lap-time" value="30" min="0">seconds</label><br>
+  <label>Rest for: <input type="number" id="rest-time" value="10" min="0">seconds</label><br>
+  <label>Intervals: <input type="number" id="num-reps" value="6" min="1">time(s)</label><br>
 
   <button onclick="startTimer()">Start</button>
   <button onclick="stopTimer()">Stop</button>
 
-  <div id="status">Status: Idle</div>
+  <div id="status">Status: Ready</div>
 
   <audio id="beepSound" src="audio.wav" preload="auto"></audio>
 
-  <script>
-    let beepInterval, restTime;
-    let timerRunning = false;
-    let intervalId;
-
-    function startTimer() {
-      if (timerRunning) return;
-
-      beepInterval = parseInt(document.getElementById('beepInterval').value);
-      restTime = parseInt(document.getElementById('restTime').value);
-      const totalCycleTime = beepInterval + restTime;
-      const beepSound = document.getElementById('beepSound');
-      const status = document.getElementById('status');
-
-      timerRunning = true;
-      status.textContent = "Status: Running";
-
-      function runCycle() {
-        if (!timerRunning) return;
-
-        // Beep at start of cycle
-        beepSound.play().catch(e => console.log("Audio play error:", e));
-        status.textContent = `Status: New lap! Lap over in ${beepInterval} sec`;
-
-        // Set up next cycle
-        intervalId = setTimeout(() => {
-            status.textContent = `Lap over! Next lap starts in ${restTime} sec`;
-            beepSound.play().catch(e => console.log("Audio play error:", e));
-            setTimeout(()=> {
-                
-                runCycle();
-            }, restTime * 1000)
-            
-        }, beepInterval * 1000);
-      }
-
-      runCycle();
-
-      
-    }
-
-    function stopTimer() {
-      timerRunning = false;
-      clearTimeout(intervalId);
-      document.getElementById('status').textContent = "Status: Stopped";
-    }
-  </script>
+  <script src="script.js"></script>
 
 </body>
 </html>
